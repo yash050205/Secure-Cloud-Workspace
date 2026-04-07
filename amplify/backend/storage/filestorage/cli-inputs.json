@@ -1,0 +1,14 @@
+{
+  "resourceName": "filestorage",
+  "policyUUID": "26c83439",
+  "bucketName": "filesharingapp71edc4becc7a4e029a70a93b1ef3adee",
+  "storageAccess": "auth",
+  "guestAccess": [],
+  "authAccess": [
+    "CREATE_AND_UPDATE",
+    "READ",
+    "DELETE"
+  ],
+  "triggerFunction": "S3Triggercd4a35a6",
+  "groupAccess": {}
+}

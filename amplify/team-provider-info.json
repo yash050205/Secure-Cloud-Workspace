@@ -1,0 +1,38 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-filesharingapp-dev-20bb3-authRole",
+      "UnauthRoleArn": "arn:aws:iam::313411897589:role/amplify-filesharingapp-dev-20bb3-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::313411897589:role/amplify-filesharingapp-dev-20bb3-authRole",
+      "Region": "ap-south-1",
+      "DeploymentBucketName": "amplify-filesharingapp-dev-20bb3-deployment",
+      "UnauthRoleName": "amplify-filesharingapp-dev-20bb3-unauthRole",
+      "StackName": "amplify-filesharingapp-dev-20bb3",
+      "StackId": "arn:aws:cloudformation:ap-south-1:313411897589:stack/amplify-filesharingapp-dev-20bb3/9f9afad0-172c-11f1-930d-0a4895a599cf",
+      "AmplifyAppId": "d24bc4i9je48qy"
+    },
+    "categories": {
+      "auth": {
+        "filesharingapp98e68b7e": {}
+      },
+      "function": {
+        "S3Triggercd4a35a6": {
+          "deploymentBucketName": "amplify-filesharingapp-dev-20bb3-deployment",
+          "s3Key": "amplify-builds/S3Triggercd4a35a6-68584865327a56483177-build.zip"
+        }
+      },
+      "storage": {
+        "filestorage": {}
+      },
+      "api": {
+        "filesharingapp": {}
+      },
+      "hosting": {
+        "amplifyhosting": {
+          "appId": "d24bc4i9je48qy",
+          "type": "manual"
+        }
+      }
+    }
+  }
+}

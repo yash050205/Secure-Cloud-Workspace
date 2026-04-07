@@ -1,4 +1,4 @@
-import logo from './logo.svg';
+/*import logo from './logo.svg';
 import './App.css';
 
 function App() {
@@ -19,6 +19,24 @@ function App() {
         </a>
       </header>
     </div>
+  );
+}
+
+export default App;*/
+
+import React from 'react';
+import { Authenticator } from '@aws-amplify/ui-react';
+import '@aws-amplify/ui-react/styles.css';
+import Dashboard from './Dashboard'; // Importing the new component
+
+function App() {
+  return (
+    <Authenticator>
+      {({ signOut, user }) => (
+        // Passing the user data and sign-out function into the Dashboard
+        <Dashboard user={user} signOut={signOut} /> 
+      )}
+    </Authenticator>
   );
 }
 

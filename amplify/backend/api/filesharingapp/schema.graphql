@@ -1,0 +1,27 @@
+type FileRecord @model @auth(rules: [
+  {allow: owner}, 
+  {allow: private, operations: [read]}, 
+  {allow: groups, groups: ["Admin"]}
+]) {
+  id: ID!
+  fileName: String!
+  s3Key: String! 
+  size: Int
+  fileType: String
+  owner: String
+  uploaderEmail: String
+  parentId: String      # <--- NEW: Tells us which folder this file belongs to
+  shares: [Share] @hasMany(indexName: "byFile", fields: ["id"])
+}
+
+type Share @model @auth(rules: [
+  {allow: owner}, 
+  {allow: private, operations: [read]},
+  {allow: groups, groups: ["Admin"]}  # <--- NEW ADMIN OMNIPOTENCE
+]) {
+  id: ID!
+  fileId: ID! @index(name: "byFile")
+  sharedWithEmail: String!
+  permissionType: String!
+  file: FileRecord @belongsTo(fields: ["fileId"])
+}
