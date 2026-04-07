@@ -1,70 +1,78 @@
-# Getting Started with Create React App
+# ☁️ Secure Cloud Workspace
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A robust, serverless cloud storage and collaboration platform built to emulate enterprise file-sharing systems. Engineered with a decoupled AWS backend, it features strict Role-Based Access Control (RBAC), virtual hierarchical directories, and asynchronous peer-to-peer sharing.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+* **Granular Role-Based Access Control (RBAC):** Utilizes AWS Cognito User Groups to issue specific JWTs. Standard users operate in isolated environments, while authenticated Administrators unlock a hidden "System Monitor" to audit and force-delete flagged files system-wide.
+* **Decoupled Serverless Architecture:** Optimized for cost and speed by separating binary data (stored in Amazon S3) from queryable metadata and folder logic (stored in Amazon DynamoDB).
+* **Virtual Directory Routing:** Replaces rigid physical storage paths with a relational `parentId` database structure, allowing infinite folder nesting without complex file migrations.
+* **Secure Peer-to-Peer Collaboration:** Users can grant specific access tiers (`View/Download` or `Reshare`) to external emails. Database `@auth` rules enforce absolute data privacy for unauthorized queries.
+* **Asynchronous Notifications:** Integrated with the EmailJS API to silently dispatch real-time email alerts to collaborators without relying on a dedicated SMTP server.
+* **Optimistic UI & Deduplication:** The React frontend utilizes custom hooks and JavaScript `Map` structures to instantly filter duplicate share payloads and render state changes without waiting for server responses.
 
-### `npm start`
+## 🛠️ Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+**Frontend**
+* React.js (Single Page Application)
+* AWS Amplify UI Components (Responsive, accessible styling)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+**Backend & Cloud Infrastructure**
+* **Authentication:** Amazon Cognito (User Pools, JWT, RBAC)
+* **API Layer:** AWS AppSync (GraphQL)
+* **Database:** Amazon DynamoDB (NoSQL Metadata)
+* **Storage:** Amazon Simple Storage Service (S3)
 
-### `npm test`
+**Third-Party APIs**
+* EmailJS (Client-side email dispatching)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 📸 Application Gallery
 
-### `npm run build`
+> **Note:** Insert your actual screenshots here by dragging and dropping the image files directly into the GitHub editor!
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+* [Screenshot 1: The Profile & Dashboard]
+* [Screenshot 2: Virtual Folder Navigation]
+* [Screenshot 3: The Admin System Monitor]
+* [Screenshot 4: Real-time Email Notification]
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🧠 Architectural Highlights
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### The S3 / DynamoDB Split
+To ensure rapid query times, binary files (BLOBs) are never stored in the database. When a user uploads a file, the React client streams the raw data securely to an S3 bucket and receives a unique `s3Key`. It then fires a GraphQL mutation to DynamoDB, logging the file's size, owner, and `s3Key`. When downloading, the system uses the metadata to securely request a temporary, signed download URL from S3.
 
-### `npm run eject`
+### Authorization over Authentication
+Logging in is only the first step. Every GraphQL request is protected by strict ownership rules. If a user's `owner` tag does not match the file, and their email does not exist in the relational `Share` table for that specific file, AppSync outright rejects the query before it ever hits the database.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 💻 Run Locally
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+To run this project locally, you will need an AWS account and the Amplify CLI installed.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/yash050205/secure-cloud-workspace.git](https://github.com/yash050205/secure-cloud-workspace.git)
+   cd secure-cloud-workspace
+Install dependencies:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Bash
+npm install
+Initialize the AWS Environment:
+(Requires Amplify CLI configured with an IAM user)
 
-## Learn More
+Bash
+amplify init
+amplify pull
+Start the development server:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Bash
+npm start
+👨‍💻 Author
+Yash Dharad
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+LinkedIn: [Your LinkedIn Profile URL]
 
-### Code Splitting
+GitHub: @yash050205
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+This project was developed as a comprehensive Software Engineering Lab demonstration focusing on cloud security and scalable web architecture.
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+***
